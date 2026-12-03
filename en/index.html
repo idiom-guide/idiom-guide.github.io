@@ -354,6 +354,7 @@ body[data-test="en"] .r.on .en,body[data-test="en"] .r.on .ex,body[data-test="zh
   .fgrid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* logo motion: E shine (idle) + C stamp (hover) */.site-head .seal{position:relative;overflow:hidden;border-radius:22%;transform-origin:50% 60%}.site-head .seal>img,.site-head .seal>svg{display:block;width:100%;height:100%}.site-head .seal::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:150% 0;animation:echo-shine 4.5s ease-in-out 1.2s infinite}@keyframes echo-shine{0%,62%{background-position:150% 0}88%,100%{background-position:-50% 0}}.site-head .brand:hover .seal,.site-head .brand:focus-visible .seal{animation:echo-stamp .75s cubic-bezier(.3,1.5,.5,1)}.site-head .brand:hover .seal::after,.site-head .brand:focus-visible .seal::after{animation-play-state:paused}@keyframes echo-stamp{0%{transform:none}28%{transform:scale(1.18) rotate(-6deg)}56%{transform:scale(.9)}78%{transform:scale(1.03)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.site-head .seal::after{display:none}.site-head .brand:hover .seal,.site-head .brand:focus-visible .seal{animation:none}}
 /*GLOSS-CSS*/
 /* ── 領域術語卡 ── */
 body[data-page="terms"] .site-head{position:static}
