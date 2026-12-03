@@ -22,6 +22,18 @@
 .bl .bl-more{font-size:.9rem;color:var(--ac);font-weight:500}
 .bl .bl-card:hover .bl-more{text-decoration:underline}
 
+/* 折疊列表（文章滿 2 篇才啟用）：圖示＋標題＋日期是標題列，點開看摘要與連結 */
+.bl .bl-fold{border:1px solid var(--ln);border-radius:14px;background:var(--card);box-shadow:var(--sh);transition:border-color .18s}
+.bl .bl-fold:hover,.bl .bl-fold[open]{border-color:var(--ac)}
+.bl .bl-fold summary{display:flex;gap:16px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none;border-radius:14px}
+.bl .bl-fold summary::-webkit-details-marker{display:none}
+.bl .bl-fold summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bl .bl-fold h2{margin:0 0 4px;font:700 clamp(1.05rem,3vw,1.25rem)/1.4 var(--serif);letter-spacing:.03em;text-wrap:balance}
+.bl .bl-chev{flex:none;margin-left:auto;width:11px;height:11px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);border-radius:1px;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.bl .bl-fold[open] .bl-chev{transform:translateY(2px) rotate(-135deg);border-color:var(--ac)}
+.bl .bl-fb{padding:0 18px 16px 86px}
+.bl .bl-fb p{margin:0 0 8px;color:var(--mu);font-size:.95rem;line-height:1.7}
+
 /* 共用：日期、標籤 */
 .bl .bl-meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:.86rem;color:var(--mu)}
 .bl .bl-tags{display:inline-flex;flex-wrap:wrap;gap:6px}
@@ -50,7 +62,14 @@
 .bl .bl-ai h3{color:var(--gd)}
 .bl .bl-me{background:var(--wns);border-color:color-mix(in srgb,var(--wn) 35%,transparent)!important}
 .bl .bl-me h3{color:var(--wn)}
-@media (max-width:640px){.bl .bl-split{grid-template-columns:1fr}.bl .bl-body{font-size:1.03rem}.bl .bl-card{padding:14px}.bl .bl-ico{width:44px;height:44px}}
+@media (max-width:640px){.bl .bl-split{grid-template-columns:1fr}.bl .bl-body{font-size:1.03rem}.bl .bl-card{padding:14px}.bl .bl-ico{width:44px;height:44px}.bl .bl-ico svg{width:28px;height:28px}.bl .bl-ph{gap:12px}.bl .bl-ph .bl-ico{width:44px;height:44px;margin-top:2px}.bl .bl-ph .bl-ico svg{width:28px;height:28px}.bl .bl-fold summary{padding:12px 14px;gap:12px}.bl .bl-fb{padding:0 14px 14px 14px}}
+
+/* 文章頁標題旁的圖示 */
+.bl .bl-ph{display:flex;gap:16px;align-items:flex-start}
+.bl .bl-ph .bl-ico{width:56px;height:56px;margin-top:4px}
+.bl .bl-ph .bl-ico svg{width:34px;height:34px}
+.bl .bl-pt{min-width:0;flex:1}
+.bl .bl-pt h1{font-size:clamp(1.5rem,4.4vw,2rem)}
 
 /* 文章尾端 */
 .bl .bl-end{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -64,4 +83,4 @@
 .bl-en.bl .bl-head h1,.bl-en.bl .bl-post h1{letter-spacing:.01em}
 .bl-en.bl .bl-card h2{letter-spacing:.01em}
 .bl-en.bl .bl-call{font-size:1.05rem;line-height:1.7}
-@media (prefers-reduced-motion:reduce){.bl .bl-card{transition:none}.bl .bl-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.bl .bl-fold,.bl .bl-chev{transition:none}.bl .bl-card{transition:none}.bl .bl-card:hover{transform:none}}
